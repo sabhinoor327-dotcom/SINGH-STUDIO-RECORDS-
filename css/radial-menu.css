@@ -1,0 +1,100 @@
+/* Sticker Wrapper - Fixed position, 75% from top, centered */
+.sticker-wrapper {
+    position: fixed !important;
+    top: 75% !important;
+    left: 50% !important;
+    transform: translate(-50%, -50%) !important;
+    width: 100px;
+    height: 100px;
+    z-index: 9999;
+}
+
+#radial-trigger {
+    width: 100%;
+    height: 100%;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    outline: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+#radial-trigger:active {
+    transform: scale(0.9);
+}
+
+.sticker-img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    pointer-events: none;
+    /* Purple glow */
+    filter: drop-shadow(0 0 15px rgba(124, 58, 237, 0.6));
+}
+
+/* Radial menu container */
+.radial-menu {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 0;
+    height: 0;
+    z-index: 9998;
+    pointer-events: none;
+}
+
+.radial-menu.active {
+    pointer-events: auto;
+}
+
+/* Items */
+.radial-item {
+    position: absolute;
+    top: -30px;
+    left: -30px;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    text-decoration: none;
+    color: #fff;
+    background: rgba(20, 20, 30, 0.9);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+    opacity: 0;
+    transform: translate(0px, 0px) scale(0.2);
+    will-change: transform, opacity;
+}
+
+.radial-item:active {
+    background: rgba(124, 58, 237, 0.8);
+    border-color: #fff;
+}
+
+.radial-item svg { width: 24px; height: 24px; pointer-events: none; }
+.radial-item span { font-size: 10px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; pointer-events: none; }
+
+.radial-backdrop {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    opacity: 0;
+    pointer-events: none;
+    z-index: 9997;
+    transition: opacity 0.3s ease;
+}
+
+.radial-backdrop.show { opacity: 1; pointer-events: auto; }
